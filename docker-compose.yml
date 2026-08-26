@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # keep DB and session inside the mounted volume
+      DB_URL: sqlite+aiosqlite:///data/app.db
+    volumes:
+      - ./data:/srv/app/data
+    ports:
+      # payment callback server (only used when Zarinpal is configured)
+      - "8080:8080"
+    stop_grace_period: 30s
