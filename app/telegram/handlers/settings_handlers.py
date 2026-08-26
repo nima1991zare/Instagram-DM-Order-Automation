@@ -1,4 +1,4 @@
-"""Shop settings: texts, business hours, rate limits, delays, automation toggle, keywords."""
+"""Shop settings: texts, business hours, rate limits, delays, and keywords."""
 from __future__ import annotations
 
 from aiogram import F, Router
@@ -26,11 +26,10 @@ async def _show_settings(target, edit: bool = True) -> None:
         cfg = await session.get(ShopSettings, 1)
     text = t("settings_menu",
              hours=cfg.business_hours or "24/7",
-             automation=t("on") if cfg.ai_enabled else t("off"),
              dmin=cfg.reply_delay_min, dmax=cfg.reply_delay_max,
              per_hour=cfg.max_replies_per_hour, per_day=cfg.max_replies_per_day,
              pending=t("on") if cfg.handle_message_requests else t("off"))
-    kb = settings_kb(cfg.ai_enabled)
+    kb = settings_kb()
     if edit:
         await target.edit_text(text, reply_markup=kb)
     else:
@@ -139,16 +138,6 @@ async def save_delays(message: Message, state: FSMContext) -> None:
         cfg.reply_delay_max = int(parts[1])
     await message.answer(t("saved"))
     await _show_settings(message, edit=False)
-
-
-# ---------------------------------------------------------------- automation toggle
-@router.callback_query(F.data == "set:automation")
-async def cb_toggle_ai(callback: CallbackQuery) -> None:
-    async with db_session() as session:
-        cfg = await session.get(ShopSettings, 1)
-        cfg.ai_enabled = not cfg.ai_enabled
-    await callback.answer(t("saved"))
-    await _show_settings(callback.message)
 
 
 # ---------------------------------------------------------------- intent keywords

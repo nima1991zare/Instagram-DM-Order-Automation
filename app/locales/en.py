@@ -44,14 +44,13 @@ STRINGS = {
     "import_failed": "Import failed: {error}",
 
     # settings
-    "settings_menu": "Shop settings ⚙️\n\nBusiness hours: {hours}\nAI: {automation}\nReply delay: {dmin}-{dmax}s\nLimits: {per_hour}/hour — {per_day}/day\nMessage requests: {pending}",
+    "settings_menu": "Shop settings ⚙️\n\nBusiness hours: {hours}\nReply delay: {dmin}-{dmax}s\nLimits: {per_hour}/hour — {per_day}/day\nMessage requests: {pending}",
     "btn_edit_greeting": "👋 Greeting text",
     "btn_edit_shipping": "🚚 Shipping text",
     "btn_edit_fallback": "🧑‍💼 Handoff text",
     "btn_edit_hours": "🕒 Business hours",
     "btn_edit_limits": "🚦 Rate limits",
     "btn_edit_delays": "⏱ Reply delay",
-    "btn_toggle_ai": "🤖 automation: {state}",
     "btn_edit_keywords": "🔑 Keywords",
     "on": "on",
     "off": "off",
@@ -66,21 +65,21 @@ STRINGS = {
     "keywords_show": "Keywords for '{intent}':\n{words}\n\nSend the new comma-separated list (or '-' to reset to defaults):",
 
     # conversations
-    "convos_menu": "Recent conversations 💬 (🤖 auto / 🧑 yours)",
+    "convos_menu": "Recent conversations 💬 (⚙️ auto / 🧑 yours)",
     "convo_header": "Conversation with @{username} — state: {state}",
-    "state_auto": "auto 🤖",
+    "state_auto": "auto ⚙️",
     "state_human": "human 🧑",
     "btn_takeover": "🧑 Take over",
-    "btn_release": "🤖 Release to bot",
+    "btn_release": "↩️ Release to bot",
     "btn_manual_reply": "✍️ Send reply",
     "takeover_done": "You own this thread now; the bot is silent. 🧑",
-    "release_done": "Thread released back to the bot. 🤖",
+    "release_done": "Thread released back to the bot. ⚙️",
     "manual_reply_prompt": "Write your reply to @{username}:",
     "manual_reply_sent": "Reply sent ✅",
     "manual_reply_queued": "Rate limit reached; the message was queued and will be sent soon.",
     "no_threads": "No conversations yet.",
     "transcript_in": "👤",
-    "transcript_out_auto": "🤖",
+    "transcript_out_auto": "⚙️",
     "transcript_out_manual": "🧑",
 
     # orders

@@ -29,11 +29,6 @@ class Settings(BaseSettings):
     bot_token: str = ""
     admin_ids: str = ""  # comma separated
 
-    # automation
-    ai_base_url: str = "https://api.provider.com/v1"
-    ai_api_key: str = ""
-    ai_model: str = "model-mini"
-
     # Payments
     zarinpal_merchant_id: str = ""
     zarinpal_sandbox: bool = False
@@ -66,10 +61,6 @@ class Settings(BaseSettings):
     @property
     def admin_id_list(self) -> list[int]:
         return [int(x) for x in self.admin_ids.replace(" ", "").split(",") if x]
-
-    @property
-    def ai_configured(self) -> bool:
-        return bool(self.ai_api_key)
 
     @property
     def zarinpal_configured(self) -> bool:

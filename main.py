@@ -5,7 +5,6 @@ polling, Telegram admin bot, and (optionally) the payment callback server.
 
 Graceful degradation by design:
 - Telegram down  => Instagram handling keeps running.
-- automation down        => keyword fallback mode.
 - Challenge/ban  => kill switch pauses everything and alerts the seller.
 """
 from __future__ import annotations
@@ -73,9 +72,8 @@ async def main() -> None:
 
     callback_runner = await start_callback_server()
 
-    logger.info("System up. DRY_RUN={} | automation={} | payments={}",
+    logger.info("System up. DRY_RUN={} | payments={}",
                 settings.dry_run,
-                "on" if settings.ai_configured else "off (keyword fallback)",
                 "zarinpal" if settings.zarinpal_configured else "off")
 
     # ---------------- run until stopped

@@ -28,8 +28,8 @@ you cannot afford to lose.
 
 ## What it does / چه می‌کند
 
-- Customer DMs the shop → intent detection (automation **or** keyword fallback — works
-  with **zero automation configured**) → instant natural-Persian reply from the catalog.
+- Customer DMs the shop → deterministic keyword intent detection → instant
+  natural-Persian reply from the catalog.
 - Guided order capture: product → quantity → name → phone → address → confirm.
 - Seller gets a Telegram card per order: **Approve / Reject / Send payment link
   (Zarinpal)**; statuses `new → approved → paid → shipped → done / rejected`
@@ -137,11 +137,11 @@ app/
     sender.py               single choke-point for outbound DMs (+ outbox queue)
     poller.py               unread threads -> pipeline (idempotent by IG message id)
   services/
-    intent/                 keywords.py (fallback), automation.py (provider-compatible), detector.py
+    intent/                 deterministic keyword classifier and detector
     catalog/                fuzzy matcher (rapidfuzz), CRUD, xlsx import
     orders/                 state machine + persistence/status/CSV
     payments/               gateway ABC, zarinpal.py, aiohttp callback server
-    pipeline.py, replies.py the message-handling brain
+    pipeline.py, replies.py the message-handling engine
   telegram/                 aiogram v3 admin bot (fa/en), FSM flows
   jobs/                     APScheduler: randomized polling, daily summary
   locales/fa.py, en.py      all strings; Persian reviewed for natural tone
@@ -165,7 +165,7 @@ it from `get_gateway()` — order logic never touches gateway details.
 | 🛍 کاتالوگ | add/edit/delete products, aliases, photos, Excel import/template |
 | 📦 سفارش‌ها | filter by status, approve/reject, payment link, shipped/done, CSV export |
 | 💬 گفتگوها | transcripts with intents, take over / release, manual replies |
-| ⚙️ تنظیمات | greeting/shipping/handoff texts, hours, limits, delays, automation toggle, intent keywords |
+| ⚙️ تنظیمات | greeting/shipping/handoff texts, hours, limits, delays, intent keywords |
 | 🖥 سیستم | pause/resume, usage vs limits, session status, onboarding, self-test |
 
 Commands: `/start` `/status` `/pause` `/resume` `/cancel`

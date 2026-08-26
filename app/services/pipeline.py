@@ -1,7 +1,7 @@
 """The message-handling pipeline (steps 3-5 of the spec).
 
 Given a new inbound customer message:
-  intent detection (automation or keyword fallback)
+  deterministic keyword intent detection
   -> order state machine takes precedence when a flow is active
   -> catalog / shipping / greeting replies
   -> human handoff on explicit request or low confidence (<0.6)
@@ -17,7 +17,7 @@ from app.models import Message, ShopSettings, Thread
 from app.notify import notify_admins
 from app.services import replies
 from app.services.catalog import matcher
-from app.services.catalog.service import all_products, catalog_context_lines
+from app.services.catalog.service import all_products
 from app.services.intent.detector import detect
 from app.services.orders import state_machine
 from app.services.orders.service import create_order
@@ -79,17 +79,13 @@ async def _run_order_flow(thread: Thread, result: state_machine.StepResult) -> N
 async def handle_incoming(thread: Thread, text: str, message_row_id: int | None) -> None:
     async with db_session() as session:
         cfg = await session.get(ShopSettings, 1)
-        ai_enabled = cfg.ai_enabled
         keyword_overrides = cfg.intent_keywords
 
     products = await all_products()
-    catalog_lines = await catalog_context_lines()
 
     result = await detect(
         text,
-        ai_enabled=ai_enabled,
         keyword_overrides=keyword_overrides,
-        catalog_lines=catalog_lines,
     )
     logger.info("Intent @{}: {} ({:.2f}, {})",
                 thread.ig_username, result.intent, result.confidence, result.source)
@@ -123,25 +119,18 @@ async def handle_incoming(thread: Thread, text: str, message_row_id: int | None)
         return
 
     if intent == "order_start":
-        product = None
-        if result.product_hint:
-            m = matcher.match(result.product_hint, products)
-            product = m.product if m.status == "match" else None
-        if product is None:
-            m = matcher.match(text, products)
-            product = m.product if m.status == "match" else None
-        step = state_machine.start(product, result.quantity_hint)
+        match = matcher.match(text, products)
+        product = match.product if match.status == "match" else None
+        step = state_machine.start(product)
         await _run_order_flow(thread, step)
         return
 
     if intent == "price":
-        query = result.product_hint or text
-        await _send(thread, await replies.price_reply(query, products), intent)
+        await _send(thread, await replies.price_reply(text, products), intent)
         return
 
     if intent == "stock":
-        query = result.product_hint or text
-        await _send(thread, await replies.stock_reply(query, products), intent)
+        await _send(thread, await replies.stock_reply(text, products), intent)
         return
 
     if intent == "shipping":

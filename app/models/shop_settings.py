@@ -20,7 +20,6 @@ class ShopSettings(Base):
     fallback_text: Mapped[str] = mapped_column(Text, default="")
 
     business_hours: Mapped[str] = mapped_column(String(20), default="09:00-21:00")
-    ai_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
 
     reply_delay_min: Mapped[int] = mapped_column(Integer, default=20)
     reply_delay_max: Mapped[int] = mapped_column(Integer, default=90)

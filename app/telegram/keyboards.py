@@ -61,7 +61,7 @@ def product_kb(product: Product) -> InlineKeyboardMarkup:
 
 
 # ---------------------------------------------------------------- settings
-def settings_kb(ai_enabled: bool) -> InlineKeyboardMarkup:
+def settings_kb() -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     kb.button(text=t("btn_edit_greeting"), callback_data="set:greeting")
     kb.button(text=t("btn_edit_shipping"), callback_data="set:shipping")
@@ -69,11 +69,9 @@ def settings_kb(ai_enabled: bool) -> InlineKeyboardMarkup:
     kb.button(text=t("btn_edit_hours"), callback_data="set:hours")
     kb.button(text=t("btn_edit_limits"), callback_data="set:limits")
     kb.button(text=t("btn_edit_delays"), callback_data="set:delays")
-    kb.button(text=t("btn_toggle_ai", state=t("on") if ai_enabled else t("off")),
-              callback_data="set:automation")
     kb.button(text=t("btn_edit_keywords"), callback_data="set:kw")
     kb.button(text=t("btn_back"), callback_data="menu:main")
-    kb.adjust(2, 2, 2, 2, 1)
+    kb.adjust(2, 2, 2, 2)
     return kb.as_markup()
 
 
@@ -90,7 +88,7 @@ def keywords_kb(intents: list[str]) -> InlineKeyboardMarkup:
 def threads_kb(threads: list[Thread]) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for th in threads[:20]:
-        icon = "🧑" if th.state == "human" else "🤖"
+        icon = "🧑" if th.state == "human" else "⚙️"
         kb.button(text=f"{icon} @{th.ig_username or th.ig_user_id}",
                   callback_data=f"cv:view:{th.id}")
     kb.button(text=t("btn_back"), callback_data="menu:main")

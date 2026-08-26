@@ -18,15 +18,6 @@ async def get_product(product_id: int) -> Product | None:
         return await session.get(Product, product_id)
 
 
-async def catalog_context_lines() -> list[str]:
-    """Compact catalog description used as automation prompt context."""
-    products = await all_products()
-    return [
-        f"{p.name} | {p.price} | {'in stock' if p.in_stock else 'OUT of stock'}"
-        for p in products
-    ]
-
-
 async def catalog_examples(limit: int = 5) -> str:
     products = await all_products()
     return "\n".join(f"• {p.name} — {format_toman(p.price)}" for p in products[:limit])

@@ -82,14 +82,13 @@ STRINGS = {
     "import_failed": "ایمپورت ناموفق بود: {error}",
 
     # settings
-    "settings_menu": "تنظیمات فروشگاه ⚙️\n\nساعات کاری: {hours}\nهوش مصنوعی: {automation}\nتاخیر پاسخ: {dmin}-{dmax} ثانیه\nسقف پاسخ: {per_hour}/ساعت — {per_day}/روز\nپیام‌درخواست‌ها: {pending}",
+    "settings_menu": "تنظیمات فروشگاه ⚙️\n\nساعات کاری: {hours}\nتاخیر پاسخ: {dmin}-{dmax} ثانیه\nسقف پاسخ: {per_hour}/ساعت — {per_day}/روز\nپیام‌درخواست‌ها: {pending}",
     "btn_edit_greeting": "👋 متن خوش‌آمد",
     "btn_edit_shipping": "🚚 متن ارسال",
     "btn_edit_fallback": "🧑‍💼 متن ارجاع به مدیر",
     "btn_edit_hours": "🕒 ساعات کاری",
     "btn_edit_limits": "🚦 سقف پاسخ‌ها",
     "btn_edit_delays": "⏱ تاخیر پاسخ",
-    "btn_toggle_ai": "🤖 هوش مصنوعی: {state}",
     "btn_edit_keywords": "🔑 کلیدواژه‌ها",
     "on": "روشن",
     "off": "خاموش",
@@ -104,21 +103,21 @@ STRINGS = {
     "keywords_show": "کلیدواژه‌های «{intent}»:\n{words}\n\nلیست جدید رو با ویرگول جدا کنید و بفرستید (یا «-» برای بازگشت به پیش‌فرض):",
 
     # conversations
-    "convos_menu": "گفتگوهای اخیر 💬 (🤖 خودکار / 🧑 دست شما)",
+    "convos_menu": "گفتگوهای اخیر 💬 (⚙️ خودکار / 🧑 دست شما)",
     "convo_header": "گفتگو با @{username} — وضعیت: {state}",
-    "state_auto": "خودکار 🤖",
+    "state_auto": "خودکار ⚙️",
     "state_human": "دست شما 🧑",
     "btn_takeover": "🧑 در دست گرفتن",
-    "btn_release": "🤖 برگرداندن به ربات",
+    "btn_release": "↩️ برگرداندن به ربات",
     "btn_manual_reply": "✍️ ارسال پاسخ",
     "takeover_done": "این گفتگو دست شماست؛ ربات ساکت شد. 🧑",
-    "release_done": "گفتگو به ربات برگشت. 🤖",
+    "release_done": "گفتگو به ربات برگشت. ⚙️",
     "manual_reply_prompt": "متن پاسخ به @{username} رو بنویسید:",
     "manual_reply_sent": "پاسخ ارسال شد ✅",
     "manual_reply_queued": "به‌دلیل سقف پاسخ، پیام در صف قرار گرفت و به‌زودی ارسال می‌شه.",
     "no_threads": "هنوز گفتگویی ثبت نشده.",
     "transcript_in": "👤",
-    "transcript_out_auto": "🤖",
+    "transcript_out_auto": "⚙️",
     "transcript_out_manual": "🧑",
 
     # orders

@@ -1,4 +1,4 @@
-"""Keyword/regex intent fallback — the zero-automation mode.
+"""Deterministic keyword/regex intent classification.
 
 Defaults cover Persian, common slang and Finglish (Persian in Latin letters).
 The seller can override any intent's keyword list from the Telegram admin bot;

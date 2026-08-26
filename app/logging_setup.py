@@ -11,8 +11,7 @@ _SECRETS: list[str] = []
 
 
 def _collect_secrets() -> None:
-    for value in (settings.ig_password, settings.ai_api_key, settings.bot_token,
-                  settings.zarinpal_merchant_id):
+    for value in (settings.ig_password, settings.bot_token, settings.zarinpal_merchant_id):
         if value and len(value) >= 4:
             _SECRETS.append(value)
     if settings.proxy_url and "@" in settings.proxy_url:
