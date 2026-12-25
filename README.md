@@ -179,3 +179,14 @@ unfollow automation, follower scraping, or multi-account farming. Those
 features multiply ban risk and legal exposure — requests for them are out of
 scope. No web dashboard in v1; Telegram-only admin keeps the attack surface and
 scope tight.
+
+---
+
+### Built by Nima Zare
+
+**Nima Zare** — Full-Stack Developer & Product Builder · Shiraz, Iran · remote worldwide
+
+- Portfolio: [nimabuild.podu.dev](https://nimabuild.podu.dev/)
+- GitHub: [@nimabuild](https://github.com/nimabuild)
+- LinkedIn: [nima-zare-dev](https://www.linkedin.com/in/nima-zare-dev/)
+- Email: nima1991zare@gmail.com
